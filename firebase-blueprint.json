@@ -1,0 +1,245 @@
+{
+  "entities": {
+    "PortfolioItem": {
+      "title": "Portfolio Item",
+      "description": "A showcase project in the portfolio section",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number" },
+        "name": { "type": "string" },
+        "location": { "type": "string" },
+        "image": { "type": "string" },
+        "url": { "type": "string" },
+        "websiteUrl": { "type": "string" }
+      },
+      "required": ["name", "image"]
+    },
+    "ContactInfo": {
+      "title": "Contact Information",
+      "description": "Global contact and social media details",
+      "type": "object",
+      "properties": {
+        "whatsapp": { "type": "string" },
+        "email": { "type": "string" },
+        "instagram": { "type": "string" },
+        "facebook": { "type": "string" }
+      }
+    },
+    "HeroContent": {
+      "title": "Hero Section Content",
+      "description": "Texts and value propositions for the hero section",
+      "type": "object",
+      "properties": {
+        "preTitle": { "type": "string" },
+        "prefix": { "type": "string" },
+        "highlight": { "type": "string" },
+        "suffix": { "type": "string" },
+        "values": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "VisualSettings": {
+      "title": "Visual Theme Settings",
+      "description": "Graphics and badge configurations",
+      "type": "object",
+      "properties": {
+        "heroImage": { "type": "string" },
+        "warrantyTitle": { "type": "string" },
+        "warrantyDesc": { "type": "string" },
+        "supportTitle": { "type": "string" },
+        "supportRating": { "type": "string" },
+        "floatingPrimary": { "type": "string" },
+        "floatingSecondary": { "type": "string" }
+      }
+    },
+    "FloatingButtonConfig": {
+      "title": "Floating Button Configuration",
+      "description": "Settings for the floating call-to-action button",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "whatsappNumber": { "type": "string" }
+      }
+    },
+    "NavbarConfig": {
+      "title": "Navbar Configuration",
+      "description": "Settings for the site navigation and logo",
+      "type": "object",
+      "properties": {
+        "logoText": { "type": "string" },
+        "ctaText": { "type": "string" },
+        "ctaLink": { "type": "string" }
+      }
+    },
+    "HeroButtonsConfig": {
+      "title": "Hero Buttons Configuration",
+      "description": "Text and links for hero section CTAs",
+      "type": "object",
+      "properties": {
+        "primaryText": { "type": "string" },
+        "primaryLink": { "type": "string" },
+        "secondaryText": { "type": "string" },
+        "secondaryLink": { "type": "string" }
+      }
+    },
+    "Testimonial": {
+      "title": "Client Testimonial",
+      "description": "Feedbacks from clients",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "clientName": { "type": "string" },
+        "clientAvatar": { "type": "string" },
+        "isVerified": { "type": "boolean" }
+      }
+    },
+    "StatsConfig": {
+      "title": "Platform Statistics",
+      "description": "Display statistics card settings",
+      "type": "object",
+      "properties": {
+        "prefix": { "type": "string" },
+        "value": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "TestimonialsSettings": {
+      "title": "Testimonials Section Settings",
+      "description": "Global settings for testimonials section",
+      "type": "object",
+      "properties": {
+        "heading": { "type": "string" },
+        "highlight": { "type": "string" }
+      }
+    },
+    "AdvantageItem": {
+      "title": "Advantage Item",
+      "description": "A feature or advantage of the service",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "desc": { "type": "string" },
+        "iconName": { "type": "string" }
+      }
+    },
+    "AdvantagesSettings": {
+      "title": "Advantages Section Settings",
+      "description": "Global settings for advantages section",
+      "type": "object",
+      "properties": {
+        "heading": { "type": "string" },
+        "highlight": { "type": "string" },
+        "suffix": { "type": "string" }
+      }
+    },
+    "ExtraFeaturesSettings": {
+      "title": "Extra Features Section Settings",
+      "description": "Global settings for extra features section",
+      "type": "object",
+      "properties": {
+        "heading": { "type": "string" },
+        "highlight": { "type": "string" },
+        "desktopImage": { "type": "string" },
+        "mobileImage": { "type": "string" }
+      }
+    },
+    "ExtraFeatureItem": {
+      "title": "Extra Feature Item",
+      "description": "A specific extra feature included in the package",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "desc": { "type": "string" },
+        "iconName": { "type": "string" }
+      }
+    },
+    "SolutionsSettings": {
+      "title": "Solutions Section Settings",
+      "description": "Global settings for solutions section",
+      "type": "object",
+      "properties": {
+        "heading": { "type": "string" },
+        "highlight": { "type": "string" },
+        "waText": { "type": "string" }
+      }
+    },
+    "SolutionItem": {
+      "title": "Solution Item",
+      "description": "A specific point in the solutions transformation section",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "iconName": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/portfolio/{itemId}": {
+      "schema": "PortfolioItem",
+      "description": "List of portfolio projects"
+    },
+    "/extraFeatures/{featureId}": {
+      "schema": "ExtraFeatureItem",
+      "description": "Items for the extra features section"
+    },
+    "/solutions/{solutionId}": {
+      "schema": "SolutionItem",
+      "description": "Points in the solutions section"
+    },
+    "/settings/extraFeatures": {
+      "schema": "ExtraFeaturesSettings",
+      "description": "Settings for the extra features section"
+    },
+    "/settings/solutions": {
+      "schema": "SolutionsSettings",
+      "description": "Settings for the solutions section"
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": "Testimonial",
+      "description": "Client testimonials"
+    },
+    "/advantages/{advantageId}": {
+      "schema": "AdvantageItem",
+      "description": "List of service advantages"
+    },
+    "/settings/contact": {
+      "schema": "ContactInfo",
+      "description": "Global contact settings"
+    },
+    "/settings/hero": {
+      "schema": "HeroContent",
+      "description": "Hero section text settings"
+    },
+    "/settings/visuals": {
+      "schema": "VisualSettings",
+      "description": "Hero section visual settings"
+    },
+    "/settings/floatingButton": {
+      "schema": "FloatingButtonConfig",
+      "description": "Floating call-to-action settings"
+    },
+    "/settings/navbar": {
+      "schema": "NavbarConfig",
+      "description": "Navbar settings"
+    },
+    "/settings/heroButtons": {
+      "schema": "HeroButtonsConfig",
+      "description": "Hero CTA buttons settings"
+    },
+    "/settings/stats": {
+      "schema": "StatsConfig",
+      "description": "Statistics card settings"
+    },
+    "/settings/testimonials": {
+      "schema": "TestimonialsSettings",
+      "description": "Testimonials section global settings"
+    },
+    "/settings/advantages": {
+      "schema": "AdvantagesSettings",
+      "description": "Advantages section global settings"
+    }
+  }
+}

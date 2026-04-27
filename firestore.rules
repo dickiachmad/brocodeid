@@ -1,0 +1,64 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (request.auth.token.email == 'pmbstmikkomputama@gmail.com' || request.auth.token.email == 'brocodeid@gmail.com' || request.auth.token.email == 'brocodeid99@gmail.com');
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Portfolio rules
+    match /portfolio/{itemId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Settings rules
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Testimonials rules
+    match /testimonials/{testimonialId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Advantages rules
+    match /advantages/{advantageId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Extra Features rules
+    match /extraFeatures/{featureId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Solutions rules
+    match /solutions/{solutionId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Leads (public can write, only admin can read)
+    match /leads/{leadId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}
